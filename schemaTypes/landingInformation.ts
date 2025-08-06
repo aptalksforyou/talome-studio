@@ -19,4 +19,11 @@ export default {
       type: 'string',
     },
   ],
+  preview: {
+    prepare() {
+      return {
+        title: 'Landing Information',
+      }
+    },
+  },
 }

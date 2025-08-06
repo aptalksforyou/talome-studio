@@ -14,4 +14,11 @@ export default {
       title: 'Images',
     },
   ],
+  preview: {
+    prepare() {
+      return {
+        title: 'Landing Carousel',
+      }
+    },
+  },
 }
