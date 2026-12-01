@@ -1,0 +1,20 @@
+# Deploys the Sanity Studio automatically on every push to main.
+# Needs the GitHub secret SANITY_AUTH_TOKEN (Sanity token with "Deploy Studio" rights).
+name: Deploy Studio
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npx sanity deploy --yes
+        env:
+          SANITY_AUTH_TOKEN: ${{ secrets.SANITY_AUTH_TOKEN }}
