@@ -18,6 +18,14 @@ export default {
                 'Shown under the photo on the homepage. Example: DE RRUSIE IS A PARIS-BASED MULTIDISCIPLINARY PAINTER.',
             },
           ],
+          preview: {
+            select: {filename: 'asset.originalFilename', caption: 'caption', media: 'asset'},
+            prepare: ({filename, caption, media}: {filename?: string; caption?: string; media?: unknown}) => ({
+              title: filename,
+              subtitle: caption,
+              media,
+            }),
+          },
         },
       ],
       title: 'Images',
